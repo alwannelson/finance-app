@@ -1,0 +1,23 @@
+# ============================================
+# HANYA UNTUK PUBLIC FOLDER
+# ============================================
+
+# Aktifkan RewriteEngine
+RewriteEngine On
+
+# Jika request bukan ke file/folder yang ada, redirect ke index.php
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.*)$ index.php [QSA,L]
+
+# Mencegah akses ke file sensitif
+<FilesMatch "\.(env|json|config\.php|log|sql)$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+# Mengizinkan akses ke file statis
+<FilesMatch "\.(css|js|jpg|jpeg|png|gif|ico|svg|woff|woff2|ttf|eot)$">
+    Order allow,deny
+    Allow from all
+</FilesMatch>
