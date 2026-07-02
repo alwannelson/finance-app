@@ -1,5 +1,6 @@
 let deferredPrompt = null;
 let installBanner = null;
+let installFab = null;
 
 function hideInstallBanner() {
     if (installBanner) {
@@ -55,15 +56,71 @@ function showInstallBanner() {
     });
 }
 
+function createInstallFab() {
+    if (installFab) return;
+
+    if (localStorage.getItem('pwaInstallDismissed') === '1') return;
+
+    installFab = document.createElement('button');
+    installFab.id = 'pwa-install-fab';
+    installFab.setAttribute('aria-label', 'Install app');
+    installFab.style.position = 'fixed';
+    installFab.style.right = '18px';
+    installFab.style.bottom = '18px';
+    installFab.style.width = '56px';
+    installFab.style.height = '56px';
+    installFab.style.borderRadius = '50%';
+    installFab.style.background = '#171717';
+    installFab.style.color = '#fff';
+    installFab.style.border = 'none';
+    installFab.style.zIndex = '99999';
+    installFab.style.display = 'flex';
+    installFab.style.alignItems = 'center';
+    installFab.style.justifyContent = 'center';
+    installFab.style.boxShadow = '0 10px 30px rgba(0,0,0,0.18)';
+    installFab.style.cursor = 'pointer';
+    installFab.style.fontSize = '20px';
+    installFab.innerHTML = '<i class="fas fa-download"></i>';
+
+    installFab.addEventListener('click', async () => {
+        if (!deferredPrompt) {
+            showInstallBanner();
+            return;
+        }
+
+        deferredPrompt.prompt();
+        const { outcome } = await deferredPrompt.userChoice;
+        if (outcome === 'accepted') {
+            hideInstallFab();
+            hideInstallBanner();
+            localStorage.removeItem('pwaInstallDismissed');
+            deferredPrompt = null;
+        } else {
+            localStorage.setItem('pwaInstallDismissed', '1');
+            hideInstallFab();
+        }
+    });
+
+    document.body.appendChild(installFab);
+}
+
+function hideInstallFab() {
+    if (!installFab) return;
+    try { installFab.remove(); } catch (e) {}
+    installFab = null;
+}
+
 window.addEventListener('beforeinstallprompt', (event) => {
     event.preventDefault();
     deferredPrompt = event;
     showInstallBanner();
+    createInstallFab();
 });
 
 window.addEventListener('appinstalled', () => {
     hideInstallBanner();
     deferredPrompt = null;
+    hideInstallFab();
 });
 
 if ('serviceWorker' in navigator) {

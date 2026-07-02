@@ -693,6 +693,7 @@ $transactions = getTransactions($user['id']);
             });
         })();
     </script>
+    <script src="./pwa-init.js"></script>
 </body>
 
 </html>
