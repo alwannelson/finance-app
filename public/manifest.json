@@ -1,6 +1,6 @@
 {
   "name": "Bocoralus",
-  "short_name": "FinanceApp",
+  "short_name": "Bocoralus",
   "description": "A simple personal finance tracker Progressive Web App",
   "start_url": "./index.php",
   "scope": "./",
