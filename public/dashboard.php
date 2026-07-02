@@ -15,7 +15,15 @@ $transactions = getTransactions($user['id']);
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Dashboard - <?= $_ENV['APP_NAME'] ?? 'Catatan Keuangan' ?></title>
+    <meta name="theme-color" content="#171717">
+    <link rel="icon" type="image/x-icon" href="./favicon.ico">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Bocoralus">
+    <meta name="mobile-web-app-capable" content="yes">
+    <link rel="manifest" href="./manifest.json">
+    <link rel="apple-touch-icon" href="./icons/icon-192.png">
+    <title><?= $_ENV['APP_NAME'] ?? 'Catatan Keuangan' ?> | Dashboard</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Sanchez&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
@@ -26,6 +34,19 @@ $transactions = getTransactions($user['id']);
              font-family: 'Zalando Sans', 'Zalando Sans SemiExpanded', sans-serif; 
             background: #f5f5f5;
         }
+        #app-splash {
+            position: fixed;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f5f5f5;
+            z-index: 99999;
+            transition: opacity .35s ease;
+        }
+        #app-splash .splash-inner { text-align: center; }
+        #app-splash img{ width: 110px; height: 110px; object-fit: contain; }
+        #app-splash h2{ margin-top: 8px; font-size:18px; color:#171717; font-weight:700; }
 
         .modal-overlay {
             background: rgba(0, 0, 0, 0.5);
@@ -89,12 +110,19 @@ $transactions = getTransactions($user['id']);
 </head>
 
 <body>
+    <!-- App Splash -->
+    <div id="app-splash" aria-hidden="true">
+        <div class="splash-inner">
+            <img src="./icons/icon-512.png" alt="Bocoralus">
+            <h2>Bocoralus</h2>
+        </div>
+    </div>
     <!-- Header -->
     <header class="bg-white shadow-sm sticky top-0 z-10">
         <div class="max-w-md mx-auto px-4 py-4 flex justify-between items-center">
             <div class="flex items-center gap-3">
-                <i class="fas fa-wallet text-neutral-700 text-xl"></i>
-                <h1 class="text-lg font-bold text-neutral-800">Finance App</h1>
+                 <img style="width: 40px;" src="./icons/icon-192.png" alt="Bocoralus Logo">
+                <h1 class="text-lg font-bold text-neutral-800">Bocoralus</h1>
             </div>
             <div class="flex items-center gap-3">
                 <span class="text-sm text-neutral-600">Hi, <?= htmlspecialchars($user['username']) ?></span>
@@ -651,6 +679,19 @@ $transactions = getTransactions($user['id']);
                 closeDetailModal();
             });
         });
+    </script>
+    <script>
+        (function(){
+            const splash = document.getElementById('app-splash');
+            if (!splash) return;
+            window.addEventListener('load', () => {
+                setTimeout(() => {
+                    splash.style.opacity = '0';
+                    splash.style.pointerEvents = 'none';
+                    setTimeout(() => splash.remove(), 450);
+                }, 600);
+            });
+        })();
     </script>
 </body>
 

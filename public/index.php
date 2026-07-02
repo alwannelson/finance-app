@@ -41,24 +41,52 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Login - <?= $_ENV['APP_NAME'] ?? 'Catatan Keuangan' ?></title>
+    <meta name="theme-color" content="#171717">
+    <link rel="icon" type="image/x-icon" href="./favicon.ico">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Bocoralus">
+    <meta name="mobile-web-app-capable" content="yes">
+    <link rel="manifest" href="./manifest.json">
+    <link rel="apple-touch-icon" href="./icons/icon-192.png">
+    <title><?= $_ENV['APP_NAME'] ?? 'Catatan Keuangan' ?> | Login</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Sanchez&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Zalando+Sans:wght@200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <style>
         body { font-family: 'Zalando Sans', 'Zalando Sans SemiExpanded', sans-serif;  background: #f5f5f5; }
+        #app-splash {
+            position: fixed;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f5f5f5;
+            z-index: 99999;
+            transition: opacity .35s ease;
+        }
+        #app-splash .splash-inner {
+            text-align: center;
+        }
+        #app-splash img{ width: 110px; height: 110px; object-fit: contain; }
+        #app-splash h2{ margin-top: 8px; font-size:18px; color:#171717; font-weight:700; }
     </style>
 </head>
 <body class="min-h-screen flex items-center justify-center p-4">
+    <div id="app-splash" aria-hidden="true">
+        <div class="splash-inner">
+            <img src="./icons/icon-512.png" alt="Bocoralus">
+            <h2>Bocoralus</h2>
+        </div>
+    </div>
     <div class="bg-white rounded-2xl shadow-xl w-full max-w-md p-6 md:p-8">
-        <!-- Logo / Icon -->
         <div class="text-center mb-8">
-            <div class="w-20 h-20 bg-neutral-200 rounded-full flex items-center justify-center mx-auto mb-4">
-                <i class="fas fa-wallet text-3xl text-neutral-700"></i>
+            <div class="flex items-center justify-center mx-auto">
+                <img style="width: 130px;" src="./icons/icon-512.png" alt="Bocoralus Logo">
             </div>
-            <h1 class="text-2xl font-bold text-neutral-800">Finance App</h1>
-            <p class="text-neutral-500 text-sm mt-1">Manage your financials easier.</p>
+            <h1 class="text-2xl font-bold text-neutral-800">Bocoralus</h1>
+            <p class="text-neutral-500 text-sm mt-1">Mencatat setiap sen yang lolos dari dompet-mu.</p>
         </div>
         
         <!-- Error Message -->
@@ -109,5 +137,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             </button>
         </form>
     </div>
+    <script>
+        (function(){
+            const splash = document.getElementById('app-splash');
+            if (!splash) return;
+            // Hapus splash setelah halaman selesai dimuat
+            window.addEventListener('load', () => {
+                setTimeout(() => {
+                    splash.style.opacity = '0';
+                    splash.style.pointerEvents = 'none';
+                    setTimeout(() => splash.remove(), 450);
+                }, 600);
+            });
+        })();
+    </script>
+    <script src="./pwa-init.js"></script>
 </body>
 </html>
