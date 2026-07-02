@@ -125,7 +125,7 @@ $transactions = getTransactions($user['id']);
                 <h1 class="text-lg font-bold text-neutral-800">Bocoralus</h1>
             </div>
             <div class="flex items-center gap-3">
-                <span class="text-sm text-neutral-600">Hi, <?= htmlspecialchars($user['username']) ?></span>
+                <span class="text-sm text-neutral-600">Hi, <?= htmlspecialchars($user['name']) ?></span>
                 <a href="logout.php" class="text-neutral-500 hover:text-neutral-700">
                     <i class="fas fa-sign-out-alt text-lg"></i>
                 </a>

@@ -18,7 +18,8 @@ function getCurrentUser() {
     if (isLoggedIn()) {
         return [
             'id' => $_SESSION['user_id'],
-            'username' => $_SESSION['username']
+            'username' => $_SESSION['username'],
+            'name' => $_SESSION['name']
         ];
     }
     return null;
