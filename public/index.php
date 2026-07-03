@@ -87,7 +87,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 <img style="width: 130px;" src="./icons/icon-512.png" alt="Bocoralus Logo">
             </div>
             <h1 class="text-2xl font-bold text-neutral-800">Bocoralus</h1>
-            <p class="text-neutral-500 text-sm mt-1">Mencatat setiap sen yang lolos dari dompet-mu.</p>
+            <p class="text-neutral-500 text-sm mt-1">Catat tiap sen yang lolos dari dompet-mu.</p>
         </div>
         
         <!-- Error Message -->

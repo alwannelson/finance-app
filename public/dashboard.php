@@ -499,6 +499,10 @@ $transactions = getTransactions($user['id']);
                 try {
                     const response = await fetch('api/add_transaction.php', {
                         method: 'POST',
+                        cache: 'no-store',
+                        headers: {
+                            'Accept': 'application/json'
+                        },
                         body: formData
                     });
                     const result = await response.json();
